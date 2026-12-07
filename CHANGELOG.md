@@ -8,7 +8,14 @@ While the crate is in the `0.x` series, breaking changes bump the minor version.
 
 ## [Unreleased]
 
-## [0.2.4]
+### Changed
+
+- **Breaking:** removed `UiLayouts::center_row`, which was deprecated in
+  0.2.4. Use `UiLayouts::halign(HAlign::Center, ...)` instead.
+- Updated `egui` and `eframe` to 0.38, and the dev-dependency `egui-phosphor`
+  to 0.15. Adapted internally to egui 0.38's API changes.
+
+## [0.2.4] - 2026-12-07
 
 ### Added
 
@@ -124,7 +131,8 @@ While the crate is in the `0.x` series, breaking changes bump the minor version.
   danger).
 - `quickstart` and `palette` examples.
 
-[Unreleased]: https://github.com/marc0x71/modern-egui/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/marc0x71/modern-egui/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/marc0x71/modern-egui/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/marc0x71/modern-egui/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/marc0x71/modern-egui/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/marc0x71/modern-egui/compare/v0.2.0...v0.2.1

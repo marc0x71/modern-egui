@@ -47,8 +47,8 @@ Add `modern-egui` to your `Cargo.toml` next to eframe:
 
 ```toml
 [dependencies]
-eframe = "0.36"
-modern-egui = "0.2"
+eframe = "0.38"
+modern-egui = "0.3"
 ```
 
 Or with cargo:
@@ -57,13 +57,15 @@ Or with cargo:
 cargo add eframe modern-egui
 ```
 
-`modern-egui` currently targets **eframe/egui 0.36** and requires Rust 1.95 or newer (same MSRV as egui 0.36).
+`modern-egui` currently targets **eframe/egui 0.38** and requires Rust 1.95 or newer (same MSRV as egui 0.38).
 
 ## Quick start
 
 ```rust
 use eframe::egui;
-use modern_egui::theme::{self, InputWidth, UiButtons, UiInputs, UiLayouts, UiMetrics, UiText};
+
+use modern_egui::prelude::*;
+use modern_egui::theme;
 
 fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
@@ -102,7 +104,7 @@ impl eframe::App for MyApp {
             ui.text_input_hint_with_width(&mut self.email, "email@example.com", InputWidth::Fill);
             ui.space_inline();
 
-            ui.center_row("my_buttons", |ui| {
+            ui.halign(HAlign::Center, |ui| {
                 if ui.primary_button("Save").clicked() { /* ... */ }
                 if ui.ghost_button("Cancel").clicked() { /* ... */ }
                 if ui.danger_button("Delete").clicked() { /* ... */ }
@@ -339,7 +341,6 @@ if card.response.interact(egui::Sense::click()).clicked() {
 |---------------------------------------|-----------------------------------------------------|
 | `halign(align, add_contents)`         | Row of widgets aligned to the start, center or end  |
 | `hdistribute(state, distribution)`    | Items spread across the available width              |
-| `center_row(id_salt, add_contents)`   | *Deprecated:* use `halign(HAlign::Center, …)`      |
 
 ```rust
 use modern_egui::theme::{HAlign, HDistribution, UiButtons, UiLayouts};
@@ -368,8 +369,7 @@ equally among its items, placing each in its share according to its `HAlign`;
 group widgets that belong together in a single item. The `state` handed to
 `hdistribute` is passed to every item in turn — use `&mut ()` when there is
 none. Both run their contents twice per frame (once to measure, once to draw),
-so guard side effects with `Ui::is_sizing_pass`. `center_row` is deprecated in
-favor of `halign`.
+so guard side effects with `Ui::is_sizing_pass`. 
 
 ### Styled buttons
 
@@ -449,7 +449,7 @@ For example, with [egui-phosphor](https://crates.io/crates/egui-phosphor):
 
 ```toml
 [dependencies]
-egui-phosphor = "0.14"
+egui-phosphor = "0.15"
 ```
 
 Register the font once, in your app constructor:
