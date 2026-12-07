@@ -5,6 +5,7 @@
 //! to build the interface.
 
 pub mod buttons;
+pub mod layout;
 pub mod metrics;
 pub mod palette;
 pub mod text;
@@ -13,6 +14,7 @@ pub mod ui_ext;
 use egui::{Color32, Context, Stroke, Style, Theme};
 
 pub use buttons::{StyledButton, Variant};
+pub use layout::{HAlign, HDistribution};
 pub use palette::Palette;
 pub use text::{StyledText, TextColor, TextSize};
 pub use ui_ext::{

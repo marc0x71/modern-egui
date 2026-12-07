@@ -8,7 +8,7 @@
 use egui::{self, Color32, InnerResponse, IntoAtoms, Response, Stroke, Ui};
 
 use crate::theme::{
-    Palette,
+    HAlign, HDistribution, Palette,
     buttons::StyledButton,
     metrics::{self, *},
     text::{StyledText, TextColor, TextSize},
@@ -494,46 +494,73 @@ pub trait UiLayouts {
     /// Adds a horizontal row of widgets centered in the available width.
     ///
     /// `id_salt` must be unique among the centered rows of the same `Ui`.
+    #[deprecated]
     fn center_row<R>(
         &mut self,
         id_salt: impl std::hash::Hash + std::fmt::Debug,
         add_contents: impl FnOnce(&mut egui::Ui) -> R,
     ) -> InnerResponse<R>;
-}
 
-impl UiLayouts for Ui {
-    fn center_row<R>(
+    /// Adds a row of widgets at the start, center or end of the available
+    /// width, keeping the order in which they are added.
+    ///
+    /// `add_contents` runs twice per frame: once, invisible, to measure the
+    /// row, and once to draw it. Guard side effects other than drawing with
+    /// [`Ui::is_sizing_pass`].
+    ///
+    /// The contents must have a width of their own (labels, buttons, icons);
+    /// widgets that fill the available width have nothing to align. In an
+    /// unbounded space the row stays at the start.
+    ///
+    /// ```
+    /// use eframe::egui;
+    /// use egui_align::{HAlign, UiAlignment};
+    ///
+    /// # egui::__run_test_ui(|ui| {
+    /// ui.halign(HAlign::Right, |ui| {
+    ///     let _ = ui.button("Cancel");
+    ///     let _ = ui.button("Save");
+    /// });
+    /// # });
+    /// ```
+    fn halign<R>(
         &mut self,
-        id_salt: impl egui::AsIdSalt,
-        add_contents: impl FnOnce(&mut egui::Ui) -> R,
-    ) -> InnerResponse<R> {
-        let id = self.id().with(id_salt);
-        let last_width: Option<f32> = self.data(|d| d.get_temp(id));
+        align: HAlign,
+        add_contents: impl FnMut(&mut Ui) -> R,
+    ) -> InnerResponse<R>;
 
-        let response = self.horizontal(|ui| {
-            let available = ui.available_width();
-
-            let margin = match last_width {
-                Some(w) if available.is_finite() => ((available - w) / 2.0).max(0.0),
-                _ => 0.0,
-            };
-            ui.add_space(margin);
-
-            let inner = ui.scope(|ui| add_contents(ui));
-
-            let width = inner.response.rect.width();
-            ui.data_mut(|d| d.insert_temp(id, width));
-
-            if last_width.is_none_or(|w| (w - width).abs() > 0.1) {
-                // the width has changed force repaint
-                // ref: https://github.com/emilk/egui/pull/5059
-                ui.ctx()
-                    .request_discard("center_row: measured width changed")
-            }
-
-            inner
-        });
-
-        response.inner
-    }
+    /// Adds a row of items spread across the available width.
+    ///
+    /// The free space is split equally among the items, and each item is
+    /// placed in its share according to its [`HAlign`]. Designed for
+    /// left | right and left | center | right; put widgets that belong
+    /// together in a single item.
+    ///
+    /// Items cannot borrow the same data mutably, so pass it as `state`:
+    /// each item receives it in turn. Use `&mut ()` when there is none.
+    ///
+    /// Runs every item twice per frame, with the same requirements as
+    /// [`UiAlignment::halign`].
+    ///
+    /// ```
+    /// use eframe::egui;
+    /// use egui_align::{HDistribution, UiAlignment};
+    ///
+    /// # egui::__run_test_ui(|ui| {
+    /// let mut enabled = true;
+    /// ui.hdistribute(
+    ///     &mut enabled,
+    ///     HDistribution::new()
+    ///         .left(|ui, enabled: &mut bool| {
+    ///             ui.checkbox(enabled, "Sync");
+    ///         })
+    ///         .right(|ui, enabled| {
+    ///             if *enabled {
+    ///                 ui.label("Up to date");
+    ///             }
+    ///         }),
+    /// );
+    /// # });
+    /// ```
+    fn hdistribute<S>(&mut self, state: &mut S, distribution: HDistribution<'_, S>) -> Response;
 }
