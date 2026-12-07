@@ -19,10 +19,10 @@ struct HItem<'a, S> {
     width: f32,
 }
 
-/// The items of a row spread by [`UiAlignment::hdistribute`].
+/// The items of a row spread by [`UiLayouts::hdistribute`].
 ///
 /// Items are drawn in the order in which they are added. `S` is the state
-/// passed to [`UiAlignment::hdistribute`] and handed to every item.
+/// passed to [`UiLayouts::hdistribute`] and handed to every item.
 pub struct HDistribution<'a, S> {
     items: Vec<HItem<'a, S>>,
     height: f32,

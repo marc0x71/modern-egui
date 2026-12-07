@@ -514,7 +514,7 @@ pub trait UiLayouts {
     ///
     /// ```
     /// use eframe::egui;
-    /// use egui_align::{HAlign, UiAlignment};
+    /// use modern_egui::prelude::*;
     ///
     /// # egui::__run_test_ui(|ui| {
     /// ui.halign(HAlign::Right, |ui| {
@@ -540,11 +540,11 @@ pub trait UiLayouts {
     /// each item receives it in turn. Use `&mut ()` when there is none.
     ///
     /// Runs every item twice per frame, with the same requirements as
-    /// [`UiAlignment::halign`].
+    /// [`UiLayouts::halign`].
     ///
     /// ```
     /// use eframe::egui;
-    /// use egui_align::{HDistribution, UiAlignment};
+    /// use modern_egui::prelude::*;
     ///
     /// # egui::__run_test_ui(|ui| {
     /// let mut enabled = true;
