@@ -8,6 +8,8 @@ While the crate is in the `0.x` series, breaking changes bump the minor version.
 
 ## [Unreleased]
 
+## [0.2.4]
+
 ### Added
 
 - `UiLayouts::halign`, which places a row of widgets at the start, center or
