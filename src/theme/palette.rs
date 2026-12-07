@@ -130,7 +130,7 @@ impl Palette {
     }
 
     fn id(theme: Theme) -> Id {
-        Id::new(("modern_egui_palette", theme))
+        Id::unique(("modern_egui_palette", theme))
     }
 
     /// Returns the palette associated with the context's currently active theme.

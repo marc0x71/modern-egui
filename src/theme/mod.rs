@@ -149,7 +149,7 @@ fn colors(s: &mut Style, p: &Palette) {
     s.visuals.window_stroke = Stroke::new(1.0, p.border);
     s.visuals.extreme_bg_color = p.bg; // background of text fields
     s.visuals.faint_bg_color = p.surface_alt.gamma_multiply(0.5); // striped rows
-    s.visuals.code_bg_color = p.surface_alt;
+    s.visuals.code.bg_color = p.surface_alt;
 
     // Selection, links, semantic colours.
     s.visuals.selection.bg_fill = p.accent;

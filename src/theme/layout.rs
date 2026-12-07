@@ -89,7 +89,7 @@ impl UiLayouts for Ui {
         id_salt: impl egui::AsIdSalt,
         add_contents: impl FnOnce(&mut egui::Ui) -> R,
     ) -> InnerResponse<R> {
-        let id = self.id().with(id_salt);
+        let id = self.scope_id().with(id_salt);
         let last_width: Option<f32> = self.data(|d| d.get_temp(id));
 
         let response = self.horizontal(|ui| {
@@ -168,7 +168,11 @@ impl UiLayouts for Ui {
         let count = distribution.items.len();
         if count == 0 {
             let rect = Rect::from_min_size(self.cursor().min, Vec2::ZERO);
-            return self.interact(rect, self.id().with("hdistribute_empty"), Sense::hover());
+            return self.interact(
+                rect,
+                self.scope_id().with("hdistribute_empty"),
+                Sense::hover(),
+            );
         }
 
         // Misura

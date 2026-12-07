@@ -5,7 +5,7 @@
 //! [`UiText`] for typography, [`UiMetrics`] for spacing, [`UiButtons`] for
 //! button variants, [`UiInputs`] for text fields and [`UiPanels`] for cards.
 
-use egui::{self, Color32, InnerResponse, IntoAtoms, Response, Stroke, Ui};
+use egui::{self, Align2, Color32, InnerResponse, IntoAtoms, Response, Stroke, Ui};
 
 use crate::theme::{
     HAlign, HDistribution, Palette,
@@ -253,7 +253,7 @@ fn add_text_input(
         InputWidth::Fixed(w) => w,
     };
 
-    let mut input = egui::TextEdit::singleline(text).vertical_align(egui::Align::Center);
+    let mut input = egui::TextEdit::singleline(text).align(Align2::LEFT_CENTER);
 
     if let Some(hint) = hint {
         input = input.hint_text(hint);
