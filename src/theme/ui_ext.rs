@@ -491,16 +491,6 @@ impl UiPanels for Ui {
 
 /// Layout helpers for arranging groups of widgets on an [`egui::Ui`].
 pub trait UiLayouts {
-    /// Adds a horizontal row of widgets centered in the available width.
-    ///
-    /// `id_salt` must be unique among the centered rows of the same `Ui`.
-    #[deprecated]
-    fn center_row<R>(
-        &mut self,
-        id_salt: impl std::hash::Hash + std::fmt::Debug,
-        add_contents: impl FnOnce(&mut egui::Ui) -> R,
-    ) -> InnerResponse<R>;
-
     /// Adds a row of widgets at the start, center or end of the available
     /// width, keeping the order in which they are added.
     ///
