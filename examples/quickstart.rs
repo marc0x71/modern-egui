@@ -40,7 +40,7 @@ impl eframe::App for MyApp {
             ui.text_input_hint_with_width(&mut self.email, "email@example.com", InputWidth::Fill);
             ui.space_inline();
 
-            ui.center_row("my_buttons", |ui| {
+            ui.halign(HAlign::Center, |ui| {
                 if ui.primary_button("Save").clicked() { /* ... */ }
                 if ui.ghost_button("Cancel").clicked() { /* ... */ }
                 if ui.danger_button("Delete").clicked() { /* ... */ }
