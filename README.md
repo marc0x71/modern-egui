@@ -335,23 +335,41 @@ if card.response.interact(egui::Sense::click()).clicked() {
 
 **`UiLayouts`** — arrangements of several widgets
 
-| Method                              | Description                                     |
-|-------------------------------------|-------------------------------------------------|
-| `center_row(id_salt, add_contents)` | Row of widgets centered in the available width  |
+| Method                                | Description                                         |
+|---------------------------------------|-----------------------------------------------------|
+| `halign(align, add_contents)`         | Row of widgets aligned to the start, center or end  |
+| `hdistribute(state, distribution)`    | Items spread across the available width              |
+| `center_row(id_salt, add_contents)`   | *Deprecated:* use `halign(HAlign::Center, …)`      |
 
 ```rust
-use modern_egui::theme::{UiButtons, UiLayouts};
+use modern_egui::theme::{HAlign, HDistribution, UiButtons, UiLayouts};
 
-ui.center_row("dialog_actions", |ui| {
+// A row of buttons aligned to the end of the available width.
+ui.halign(HAlign::Right, |ui| {
     if ui.primary_button("Save").clicked() { /* ... */ }
     if ui.ghost_button("Cancel").clicked() { /* ... */ }
 });
+
+// A label on the left and a button on the right: the free space is split
+// equally between the two items.
+ui.hdistribute(
+    &mut (),
+    HDistribution::new()
+        .left(|ui, _| { ui.strong_label("Autosave"); })
+        .right(|ui, _| { ui.primary_button("Save now"); }),
+);
 ```
 
-`center_row` returns an `egui::InnerResponse`: the value produced by the
-closure plus the `Response` of the row content. `id_salt` must be unique among
-the centered rows of the same `Ui`. If the content is wider than the available
-width, the row starts at the left edge.
+`halign` returns an `egui::InnerResponse`: the value produced by the closure
+plus the `Response` of the row. It keeps the order in which the widgets are
+added and aligns the whole row; in an unbounded space the row stays at the
+start. `hdistribute` returns an `egui::Response` and splits the free space
+equally among its items, placing each in its share according to its `HAlign`;
+group widgets that belong together in a single item. The `state` handed to
+`hdistribute` is passed to every item in turn — use `&mut ()` when there is
+none. Both run their contents twice per frame (once to measure, once to draw),
+so guard side effects with `Ui::is_sizing_pass`. `center_row` is deprecated in
+favor of `halign`.
 
 ### Styled buttons
 
@@ -477,7 +495,7 @@ A few things to keep in mind:
 
 ## Examples
 
-The repository ships with three runnable examples:
+The repository ships with four runnable examples:
 
 ```sh
 # The Quick start application shown above
@@ -489,10 +507,13 @@ cargo run --example palette
 
 # Two custom Gruvbox-inspired palettes installed with theme::apply_with
 cargo run --example gruvbox
+
+# Horizontal alignment (halign) and distribution (hdistribute) row patterns
+cargo run --example layouts
 ```
 
-The `palette` example also shows icons from `egui-phosphor`, which is a
-dev-dependency only.
+The `palette` and `layouts` examples show icons from `egui-phosphor`, which is
+a dev-dependency only.
 
 ## Project status
 

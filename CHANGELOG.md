@@ -8,6 +8,25 @@ While the crate is in the `0.x` series, breaking changes bump the minor version.
 
 ## [Unreleased]
 
+### Added
+
+- `UiLayouts::halign`, which places a row of widgets at the start, center or
+  end of the available width, keeping the order in which they are added.
+- `UiLayouts::hdistribute`, which spreads a row of items across the available
+  width, each item placed in its share according to its `HAlign`.
+- `HAlign` enum and the `HDistribution` builder, re-exported from the `theme`
+  and `prelude` modules.
+- `layouts` example: horizontal alignment and distribution patterns for rows of
+  widgets, using `egui-phosphor` icons.
+
+### Changed
+
+- The `quickstart` example uses `halign` instead of the deprecated `center_row`.
+
+### Deprecated
+
+- `UiLayouts::center_row`, in favor of `UiLayouts::halign`.
+
 ## [0.2.3] - 2026-10-06
 
 ### Added
