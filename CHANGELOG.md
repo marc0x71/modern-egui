@@ -8,6 +8,8 @@ While the crate is in the `0.x` series, breaking changes bump the minor version.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-08
+
 ### Changed
 
 - **Breaking:** removed `UiLayouts::center_row`, which was deprecated in
